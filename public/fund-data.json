@@ -1,0 +1,33 @@
+{
+  "balance": {
+    "total": 202.48,
+    "inPositions": 40.27,
+    "withdrawable": 198.45
+  },
+  "positions": {
+    "daniel": {
+      "symbol": "BTC",
+      "size": 0.00031,
+      "entry": 63578.0,
+      "value": 20.05,
+      "pnl": 0.34,
+      "leverage": 20.0
+    },
+    "scout": {
+      "symbol": "ETH",
+      "size": 0.0107,
+      "entry": 1871.9,
+      "value": 20.26,
+      "pnl": 0.23,
+      "leverage": 20.0
+    },
+    "oracle": null
+  },
+  "metrics": {
+    "totalPnL": 0.5700000000000001,
+    "pnlPercent": 0.2815092848676413,
+    "activePositions": 2,
+    "activeAgents": 3
+  },
+  "timestamp": "2026-02-06T07:50:47.483047Z"
+}

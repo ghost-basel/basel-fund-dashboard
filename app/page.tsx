@@ -37,7 +37,7 @@ export default function Dashboard() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('/api/fund');
+      const res = await fetch('/fund-data.json?t=' + Date.now());
       const json = await res.json();
       setData(json);
       setLoading(false);
