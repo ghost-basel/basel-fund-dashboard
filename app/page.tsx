@@ -11,6 +11,24 @@ interface Position {
   leverage: number;
 }
 
+interface Trade {
+  timestamp: string;
+  agent: string;
+  symbol: string;
+  action: string;
+  size?: number;
+  entry_price?: number;
+  exit_price?: number;
+  pnl?: number;
+  leverage?: number;
+}
+
+interface TradeHistory {
+  trades: Trade[];
+  total_trades: number;
+  timestamp: string;
+}
+
 interface FundData {
   balance: {
     total: number;
@@ -33,13 +51,19 @@ interface FundData {
 
 export default function Dashboard() {
   const [data, setData] = useState<FundData | null>(null);
+  const [trades, setTrades] = useState<TradeHistory | null>(null);
   const [loading, setLoading] = useState(true);
 
   const fetchData = async () => {
     try {
-      const res = await fetch('/fund-data.json?t=' + Date.now());
-      const json = await res.json();
-      setData(json);
+      const [fundRes, tradesRes] = await Promise.all([
+        fetch('/fund-data.json?t=' + Date.now()),
+        fetch('/trade-history.json?t=' + Date.now())
+      ]);
+      const fundData = await fundRes.json();
+      const tradesData = await tradesRes.json();
+      setData(fundData);
+      setTrades(tradesData);
       setLoading(false);
     } catch (error) {
       console.error('Failed to fetch data:', error);
@@ -67,24 +91,27 @@ export default function Dashboard() {
   const agents = [
     {
       name: 'Daniel',
-      strategy: 'Chart Champions',
+      strategy: 'Chart Champions Integration',
       symbol: 'BTC-PERP',
       position: data.positions.daniel,
       capital: 50,
+      description: 'Validates all trades against Chart Champions YouTube analysis. Checks current price vs key support/resistance levels (±2%), confirms sentiment alignment, and ensures direction matches market structure before entry. Uses 20x leverage with -3% stop loss and +6% take profit targets.'
     },
     {
       name: 'Scout',
-      strategy: 'Independent Learner',
+      strategy: 'Independent Pattern Recognition',
       symbol: 'ETH-PERP',
       position: data.positions.scout,
       capital: 50,
+      description: 'Analyzes price action independently without external signals. Identifies patterns, momentum shifts, and entry opportunities based on technical analysis. Uses 20x leverage with dynamic risk management and position sizing based on market conditions.'
     },
     {
       name: 'Oracle',
-      strategy: 'Hybrid Specialist',
+      strategy: 'Multi-Signal Hybrid',
       symbol: 'SOL-PERP',
       position: data.positions.oracle,
       capital: 50,
+      description: 'Combines multiple data sources including fundamentals, technicals, and on-chain metrics. Aggregates signals from various intelligence systems and uses weighted consensus for trade decisions. Risk-adjusted positioning with 20x leverage.'
     },
   ];
 
